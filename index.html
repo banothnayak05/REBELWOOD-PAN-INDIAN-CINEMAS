@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0908" />
+  <title>REBELWOOD PAN INDIAN CINEMAS</title>
+  <style>
+    :root {
+      --bg: #0b0908;
+      --panel: #161210;
+      --panel-2: #1f1916;
+      --border: #332720;
+      --gold: #f5b942;
+      --gold-dim: #b88424;
+      --crimson: #e11d48;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #a8a29e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f140d 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 14px; }
+    header {
+      background: linear-gradient(135deg, #1c1410, #120e0c);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #fde68a, var(--gold), #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .stat-pill span { color: var(--muted); display: block; font-size: 0.68rem; text-transform: uppercase; }
+    .stat-pill strong { color: var(--gold); font-size: 0.98rem; }
+    .btn {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #140d06;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-crimson { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 820px) {
+      .stepper { grid-template-columns: repeat(10, 1fr); }
+    }
+    .step-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .step-item.active {
+      border-color: var(--gold);
+      background: #261c14;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .step-item.done {
+      border-color: #14532d;
+      background: #0d2117;
+      color: #6ee7b7;
+    }
+    .step-num { display: block; font-size: 0.65rem; opacity: 0.8; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 4px; }
+    .card .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
+
+    label.field-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #e7e5e4; }
+    input[type="text"], select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .slider-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; font-weight: 600; }
+    .slider-head span:last-child { color: var(--gold); }
+
+    .select-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .select-card:hover { border-color: var(--gold-dim); }
+    .select-card.selected { border-color: var(--gold); background: #2b2016; }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #292524;
+      color: #fde68a;
+      border: 1px solid #44403c;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #140d06; border-color: var(--gold); }
+
+    .verdict-box {
+      border-radius: 11px;
+      padding: 13px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .verdict-ok { background: #06281e; border: 1px solid #10b981; color: #a7f3d0; }
+    .verdict-no { background: #2d0b14; border: 1px solid #e11d48; color: #fecdd3; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 12px 0; }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+    }
+    .metric small { color: var(--muted); font-size: 0.72rem; display: block; }
+    .metric strong { font-size: 1.08rem; color: var(--gold); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 999; overflow-y: auto;
+    }
+    .modal {
+      background: linear-gradient(145deg, #211811, #120e0b);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      max-width: 460px; width: 100%;
+      padding: 22px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+    }
+    .modal h3 { font-size: 1.35rem; color: var(--gold); margin-bottom: 8px; }
+    .modal p { font-size: 0.9rem; color: #e7e5e4; margin-bottom: 16px; }
+    .review-card {
+      background: var(--panel-2);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .footer-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Cinematic Poster Card */
+    .cinema-poster {
+      position: relative;
+      background: radial-gradient(circle at 50% 25%, #7c2d12 0%, #290d09 48%, #090707 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin: 14px auto;
+      text-align: center;
+      box-shadow: 0 0 32px rgba(245, 185, 66, 0.28), inset 0 0 40px rgba(0,0,0,0.75);
+      overflow: hidden;
+    }
+    .cinema-poster.wrap-theme {
+      background: radial-gradient(circle at 50% 20%, #1e3a8a 0%, #311042 48%, #09070c 100%);
+    }
+    .poster-top-tag {
+      font-size: 0.66rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .poster-banner {
+      font-size: 0.72rem;
+      color: #d6d3d1;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .poster-emblem {
+      font-size: 2.1rem;
+      margin: 4px 0 8px;
+      filter: drop-shadow(0 0 12px rgba(245,185,66,0.65));
+    }
+    .poster-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .poster-tagline {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: #fed7aa;
+      margin-bottom: 12px;
+    }
+    .poster-cast {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.6px;
+      border-top: 1px solid rgba(245,185,66,0.35);
+      border-bottom: 1px solid rgba(245,185,66,0.35);
+      padding: 7px 4px;
+      margin-bottom: 10px;
+    }
+    .poster-credits {
+      font-size: 0.64rem;
+      letter-spacing: 1px;
+      color: #a8a29e;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+    .poster-langs {
+      margin-top: 10px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+    }
+    .confidence-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app"></div>
+
+  <script>
+    const memStore = {};
+    const store = {
+      get(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+      },
+      set(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+      }
+    };
+
+    const PRODUCERS = [
+      { id: 'mythri', name: 'Mythri Movie Makers', maxCap: 350, minScript: 58, share: 0.65, style: 'Mass & Pan-India Blockbusters' },
+      { id: 'vyjayanthi', name: 'Vyjayanthi Movies', maxCap: 500, minScript: 65, share: 0.60, style: 'Epic Sci-Fi & Mythology Spectacles' },
+      { id: 'dvv', name: 'DVV Entertainment', maxCap: 450, minScript: 62, share: 0.62, style: 'Global Action & High-Octane Drama' },
+      { id: 'geetha', name: 'Geetha Arts', maxCap: 220, minScript: 52, share: 0.68, style: 'Family Entertainers & Musical Hits' },
+      { id: 'sithara', name: 'Sithara Entertainments', maxCap: 160, minScript: 48, share: 0.70, style: 'Youthful & Commercial Crowd-Pleasers' },
+      { id: 'self', name: 'Own Banner (Self-Produced)', maxCap: 1000, minScript: 35, share: 1.00, style: '100% Creative Control & 100% Profit' }
+    ];
+
+    const CAST_DB = {
+      heroes: [
+        { id: 'prabhas', name: 'Rebel Star Prabhas', rating: 9.8, fee: 85, tier: 'Pan-India Emperor', pull: 48 },
+        { id: 'alluarjun', name: 'Icon Star Allu Arjun', rating: 9.7, fee: 75, tier: 'Pan-India Phenomenon', pull: 45 },
+        { id: 'ramcharan', name: 'Global Star Ram Charan', rating: 9.5, fee: 65, tier: 'Global Mass Powerhouse', pull: 40 },
+        { id: 'ntr', name: 'Man of Masses Jr. NTR', rating: 9.6, fee: 68, tier: 'Acting & Mass Titan', pull: 42 },
+        { id: 'mahesh', name: 'Superstar Mahesh Babu', rating: 9.5, fee: 65, tier: 'Overseas & Family King', pull: 40 },
+        { id: 'chiranjeevi', name: 'Megastar Chiranjeevi', rating: 9.4, fee: 50, tier: 'Boss of Tollywood', pull: 34 },
+        { id: 'pawankalyan', name: 'Power Star Pawan Kalyan', rating: 9.3, fee: 55, tier: 'Cult Craze Icon', pull: 36 },
+        { id: 'nani', name: 'Natural Star Nani', rating: 9.1, fee: 24, tier: 'Content & Class King', pull: 22 },
+        { id: 'balakrishna', name: 'Nandamuri Balakrishna', rating: 9.0, fee: 30, tier: 'Roaring Mass Legend', pull: 25 },
+        { id: 'vijay', name: 'Vijay Deverakonda', rating: 8.7, fee: 22, tier: 'Youth & Pan-India Star', pull: 20 }
+      ],
+      heroines: [
+        { id: 'rashmika', name: 'Rashmika Mandanna', rating: 9.2, fee: 12, tier: 'National Crush', pull: 16 },
+        { id: 'saipallavi', name: 'Sai Pallavi', rating: 9.5, fee: 10, tier: 'Performance Powerhouse', pull: 15 },
+        { id: 'samantha', name: 'Samantha Ruth Prabhu', rating: 9.3, fee: 11, tier: 'Pan-India Queen', pull: 15 },
+        { id: 'anushka', name: 'Anushka Shetty', rating: 9.4, fee: 12, tier: 'Lady Superstar', pull: 16 },
+        { id: 'mrunal', name: 'Mrunal Thakur', rating: 9.0, fee: 8, tier: 'Grace & Emotion Star', pull: 12 },
+        { id: 'keerthy', name: 'Keerthy Suresh', rating: 9.1, fee: 8, tier: 'National Award Actress', pull: 11 },
+        { id: 'sreeleela', name: 'Sreeleela', rating: 8.6, fee: 6, tier: 'Dance & Youth Sensation', pull: 10 },
+        { id: 'pooja', name: 'Pooja Hegde', rating: 8.5, fee: 7, tier: 'Glamour & Mass Star', pull: 10 }
+      ],
+      mainRoles: [
+        { id: 'fahadh', name: 'Fahadh Faasil', rating: 9.6, fee: 14, tier: 'Menacing Antagonist', pull: 16 },
+        { id: 'prakashraj', name: 'Prakash Raj', rating: 9.5, fee: 6, tier: 'Versatile Legend', pull: 10 },
+        { id: 'sjsuryah', name: 'SJ Suryah', rating: 9.4, fee: 9, tier: 'Electrifying Performer', pull: 13 },
+        { id: 'ramyakrishnan', name: 'Ramya Krishnan', rating: 9.4, fee: 6, tier: 'Royal Authority Icon', pull: 11 },
+        { id: 'rana', name: 'Rana Daggubati', rating: 9.1, fee: 12, tier: 'Mighty Villain / Pivot', pull: 14 },
+        { id: 'jagapathi', name: 'Jagapathi Babu', rating: 8.9, fee: 5, tier: 'Class Antagonist', pull: 8 }
+      ],
+      comedians: [
+        { id: 'brahmi', name: 'Brahmanandam', rating: 9.9, fee: 5, tier: 'Comedy King of Cinema', pull: 12 },
+        { id: 'vennela', name: 'Vennela Kishore', rating: 9.3, fee: 3.5, tier: 'Timing & Satire Ace', pull: 9 },
+        { id: 'satya', name: 'Satya', rating: 9.2, fee: 3, tier: 'Modern Laugh Riot', pull: 9 },
+        { id: 'sunil', name: 'Sunil', rating: 9.0, fee: 3.5, tier: 'Comedy & Character Star', pull: 8 },
+        { id: 'priyadarshi', name: 'Priyadarshi', rating: 8.9, fee: 2.5, tier: 'Natural Humorist', pull: 7 },
+        { id: 'ali', name: 'Ali', rating: 8.8, fee: 2.5, tier: 'Evergreen Entertainer', pull: 7 }
+      ]
+    };
+
+    const SHOOT_EVENTS = [
+      {
+        title: 'Schedule 1: Ramoji Film City Giant Set',
+        desc: 'Your Art Director proposes an authentic 18th-century fort set for the interval bang.',
+        choices: [
+          { label: 'Approve Grand Fort Set (+₹8 Cr, +8 Quality)', cost: 8, quality: 8, hype: 6 },
+          { label: 'Use Standard Set + Smart Lighting (+₹2 Cr, +3 Quality)', cost: 2, quality: 3, hype: 2 }
+        ]
+      },
+      {
+        title: 'Schedule 2: Pan-India Action Climax',
+        desc: 'International stunt choreographers offer a 12-minute single-take rain fight sequence.',
+        choices: [
+          { label: 'Shoot Epic Single-Take Climax (+₹10 Cr, +10 Quality, +8 Hype)', cost: 10, quality: 10, hype: 8 },
+          { label: 'Keep Crisp Commercial Fight (+₹3 Cr, +4 Quality, +3 Hype)', cost: 3, quality: 4, hype: 3 }
+        ]
+      },
+      {
+        title: 'Schedule 3: Chartbuster Mass & Melody Album',
+        desc: 'Your music director has composed an energetic Pan-India folk mass number.',
+        choices: [
+          { label: 'Shoot Abroad with 500 Dancers (+₹6 Cr, +5 Quality, +10 Hype)', cost: 6, quality: 5, hype: 10 },
+          { label: 'Shoot in Hyderabad Studio (+₹2 Cr, +3 Quality, +4 Hype)', cost: 2, quality: 3, hype: 4 }
+        ]
+      },
+      {
+        title: 'Schedule 4: Final Post-Production & DI/VFX',
+        desc: 'VFX studios request extra rendering time and Dolby Atmos mixing before censor.',
+        choices: [
+          { label: 'Polish IMAX Master & Dolby Atmos (+₹7 Cr, +9 Quality)', cost: 7, quality: 9, hype: 5 },
+          { label: 'Lock Current Cut on Time (+₹1 Cr, +2 Quality)', cost: 1, quality: 2, hype: 1 }
+        ]
+      }
+    ];
+
+    const PROMO_CAMPAIGNS = [
+      { id: 'teaser', name: 'IMAX 5-Language Glimpse & Teaser Launch', cost: 4, hype: 14 },
+      { id: 'lyrical', name: 'Pan-India Chartbuster Lyrical Song Blitz', cost: 3, hype: 11 },
+      { id: 'prerelease', name: '1-Lakh Fans Mega Pre-Release Event (Hyderabad)', cost: 6, hype: 18 },
+      { id: 'north', name: 'Mumbai, Delhi & Dubai Star Press Tour', cost: 7, hype: 17 },
+      { id: 'trailer', name: '3D Theatrical Trailer Cut Across 1,000 Screens', cost: 5, hype: 15 }
+    ];
+
+    const STAGES = [
+      '1. Script', '2. Producer', '3. Casting', '4. Shooting', '5. Promo',
+      '6. Release', '7. Collections', '8. Interview', '9. Success Meet', '10. Awards'
+    ];
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function initState() {
+      const saved = store.get('rebelwood_cinemas_save_v2');
+      const today = getTodayKey();
+      let state = saved ? JSON.parse(saved) : null;
+
+      if (!state) {
+        state = {
+          treasury: 100,
+          confidence: 50,
+          dayCount: 1,
+          lastBonusDate: today,
+          bonusModal: {
+            title: 'First-Day Studio Opening Bonus!',
+            msg: 'Welcome Director! Your REBELWOOD PAN INDIAN CINEMAS studio has been credited with ₹100.00 Crore to launch your Pan-India empire. Return every day for +₹10.00 Crore daily studio grants!'
+          },
+          posterModal: null,
+          castTab: 'heroes',
+          history: [],
+          movie: newMovie()
+        };
+      } else {
+        if (typeof state.confidence !== 'number') state.confidence = 50;
+        if (state.lastBonusDate !== today) {
+          state.treasury = +(state.treasury + 10).toFixed(2);
+          state.dayCount += 1;
+          state.lastBonusDate = today;
+          state.bonusModal = {
+            title: `Day ${state.dayCount} Daily Studio Bonus!`,
+            msg: 'Your daily ₹10.00 Crore studio grant has been credited to your Treasury!'
+          };
+        }
+      }
+      saveState(state);
+      return state;
+    }
+
+    function newMovie() {
+      return {
+        stage: 0,
+        title: 'KALKI RUDRA: THE RISE',
+        genre: 'Mythological Action Drama',
+        scale: 'Pan-India (Telugu, Hindi, Tamil, Kannada, Malayalam)',
+        craft: { story: 82, mass: 85, emotion: 78, vfx: 80 },
+        producerId: 'mythri',
+        sanctionedBudget: 180,
+        producerApproved: false,
+        producerFeedback: '',
+        storyPosterShown: false,
+        alloc: { sets: 45, vfx: 40, music: 20, promo: 25 },
+        cast: { heroes: ['prabhas'], heroines: ['rashmika'], mainRoles: ['fahadh'], comedians: ['brahmi', 'satya'] },
+        shootStep: 0,
+        shootLog: [],
+        qualityBonus: 0,
+        hypeBonus: 0,
+        extraCost: 0,
+        wrapPosterShown: false,
+        promosDone: [],
+        releaseData: null,
+        interviewDone: false,
+        interviewChoice: '',
+        successMeetDone: false,
+        successChoice: '',
+        awardsData: null
+      };
+    }
+
+    function saveState(s) {
+      store.set('rebelwood_cinemas_save_v2', JSON.stringify(s));
+    }
+
+    let state = initState();
+
+    function calcScriptScore(m) {
+      const c = m.craft;
+      if (c.story === 0) return Math.round((c.mass + c.emotion + c.vfx) * 0.08);
+      return Math.round(c.story * 0.40 + c.mass * 0.22 + c.emotion * 0.20 + c.vfx * 0.18);
+    }
+
+    function calcCastStats(m) {
+      let fee = 0, pull = 0, ratingSum = 0, count = 0;
+      ['heroes', 'heroines', 'mainRoles', 'comedians'].forEach(cat => {
+        m.cast[cat].forEach(id => {
+          const item = CAST_DB[cat].find(x => x.id === id);
+          if (item) {
+            fee += item.fee;
+            pull += item.pull;
+            ratingSum += item.rating;
+            count++;
+          }
+        });
+      });
+      return {
+        fee: +fee.toFixed(1),
+        pull,
+        avgRating: count ? +(ratingSum / count).toFixed(1) : 0,
+        count
+      };
+    }
+
+    function getCastNames(m) {
+      const names = [];
+      ['heroes', 'heroines', 'mainRoles'].forEach(cat => {
+        m.cast[cat].forEach(id => {
+          const item = CAST_DB[cat].find(x => x.id === id);
+          if (item) names.push(item.name);
+        });
+      });
+      return names.length ? names.slice(0, 4).join(' • ') : 'PAN-INDIA ENSEMBLE CAST';
+    }
+
+    function openPosterModal(type) {
+      const m = state.movie;
+      const p = PRODUCERS.find(x => x.id === m.producerId);
+      const scriptScore = calcScriptScore(m);
+      const gain = type === 'story' ? 15 : 20;
+      state.confidence = Math.min(100, state.confidence + gain);
+
+      if (type === 'story') {
+        m.storyPosterShown = true;
+        state.posterModal = {
+          type: 'story',
+          heading: 'OFFICIAL ANNOUNCEMENT POSTER UNVEILED!',
+          confidenceGain: gain,
+          topTag: 'REBELWOOD PAN INDIAN CINEMAS PRESENTS',
+          banner: `${p.name} • PRODUCTION NO. ${state.history.length + 1}`,
+          emblem: '🔥⚔️👑',
+          title: m.title,
+          tagline: `"A ${m.genre} Spectacle • Script Potential ${scriptScore}/100"`,
+          castLine: `SANCTIONED BUDGET: ₹${m.sanctionedBudget} CRORE • GREENLIT PROJECT`,
+          credits: `WRITTEN & DIRECTED BY YOU • ${m.scale}`,
+          langs: 'TELUGU • HINDI • TAMIL • KANNADA • MALAYALAM',
+          note: 'Producer & Fans loved the Concept Poster! Your Director Confidence surged!'
+        };
+      } else {
+        m.wrapPosterShown = true;
+        state.posterModal = {
+          type: 'wrap',
+          heading: 'SHOOTING WRAPPED — FIRST LOOK POSTER!',
+          confidenceGain: gain,
+          topTag: 'IT’S A GRAND WRAP • WORLDWIDE THEATRICAL ARRIVAL',
+          banner: `REBELWOOD PAN INDIAN CINEMAS & ${p.name}`,
+          emblem: '🎬🏆🔥',
+          title: m.title,
+          tagline: `"Filming Completed • +${m.qualityBonus} Quality & +${m.hypeBonus} Hype Locked"`,
+          castLine: getCastNames(m),
+          credits: `A PAN-INDIA CINEMATIC EXPERIENCE • DOLBY ATMOS & IMAX 3D`,
+          langs: 'RELEASING WORLDWIDE IN 5 LANGUAGES',
+          note: 'First Look Shooting Wrap Poster broke social media records! Director Confidence boosted!'
+        };
+      }
+    }
+
+    function evaluateProducer() {
+      const m = state.movie;
+      const p = PRODUCERS.find(x => x.id === m.producerId);
+      const score = calcScriptScore(m);
+      const c = m.craft;
+
+      if (c.story === 0) {
+        m.producerApproved = false;
+        m.producerFeedback = `NOT OK — ${p.name} rejected the script: "There is NO story at all! Only emotion, elevation, or VFX without a story backbone cannot hold Pan-India audiences."`;
+        return;
+      }
+      if (c.story < 40) {
+        m.producerApproved = false;
+        m.producerFeedback = `NOT OK — ${p.name} rejected the script: "Story & Screenplay Depth is only ${c.story}/100. Strengthen the core story above 40 points before locking this budget."`;
+        return;
+      }
+      if (score < p.minScript) {
+        m.producerApproved = false;
+        m.producerFeedback = `NOT OK — ${p.name} requires at least ${p.minScript}/100 Script Potential Score for a ₹${m.sanctionedBudget} Cr project (Current: ${score}/100).`;
+        return;
+      }
+      if (p.id === 'self' && state.treasury < m.sanctionedBudget) {
+        m.producerApproved = false;
+        m.producerFeedback = `NOT OK — Insufficient Studio Treasury (₹${state.treasury.toFixed(1)} Cr) to self-fund a ₹${m.sanctionedBudget} Cr budget.`;
+        return;
+      }
+      m.producerApproved = true;
+      m.producerFeedback = `OK! GREENLIT — ${p.name} loved "${m.title}" (Script Score: ${score}/100) and sanctioned ₹${m.sanctionedBudget} Crore!`;
+      if (!m.storyPosterShown) {
+        openPosterModal('story');
+      }
+    }
+
+    function completeShootChoice(cost, quality, hype, logText) {
+      const m = state.movie;
+      m.extraCost += cost;
+      m.qualityBonus += quality;
+      m.hypeBonus += hype;
+      m.shootLog.push(logText);
+      m.shootStep += 1;
+      if (m.shootStep >= SHOOT_EVENTS.length && !m.wrapPosterShown) {
+        openPosterModal('wrap');
+      }
+      saveState(state);
+      render();
+    }
+
+    function computeReleaseResults() {
+      const m = state.movie;
+      const p = PRODUCERS.find(x => x.id === m.producerId);
+      const scriptScore = calcScriptScore(m);
+      const cast = calcCastStats(m);
+      const allocTotal = m.alloc.sets + m.alloc.vfx + m.alloc.music + m.alloc.promo;
+      const totalSpend = +(cast.fee + allocTotal + m.extraCost).toFixed(1);
+
+      const promoHype = m.promosDone.reduce((acc, pid) => {
+        const item = PROMO_CAMPAIGNS.find(x => x.id === pid);
+        return acc + (item ? item.hype : 0);
+      }, 0);
+
+      const confidenceBoost = Math.round((state.confidence - 50) * 0.12);
+      const finalQuality = Math.min(100, Math.round(scriptScore * 0.55 + m.qualityBonus + cast.avgRating * 2.2 + confidenceBoost));
+      const finalHype = Math.min(100, Math.round(cast.pull * 0.65 + promoHype + m.hypeBonus + confidenceBoost));
+
+      const criticRating = +(Math.min(5, Math.max(1.5, (finalQuality / 20)))).toFixed(1);
+      const fanRating = +(Math.min(5, Math.max(2.0, ((finalQuality * 0.5 + finalHype * 0.5) / 20)))).toFixed(1);
+
+      const multiplier = (finalQuality / 52) * (1 + finalHype / 95);
+      const baseGross = Math.max(totalSpend * 0.65, (totalSpend * 1.35 + cast.pull * 2.4) * multiplier);
+
+      const apts = +(baseGross * 0.44).toFixed(1);
+      const hindi = +(baseGross * 0.27).toFixed(1);
+      const south = +(baseGross * 0.14).toFixed(1);
+      const overseas = +(baseGross * 0.15).toFixed(1);
+      const theatricalTotal = +(apts + hindi + south + overseas).toFixed(1);
+
+      const ottDeal = +(Math.max(25, theatricalTotal * 0.34 + finalHype * 0.45)).toFixed(1);
+      const satelliteAudio = +(Math.max(12, theatricalTotal * 0.14 + m.alloc.music * 0.6)).toFixed(1);
+      const grandTotal = +(theatricalTotal + ottDeal + satelliteAudio).toFixed(1);
+
+      const netProfit = +(grandTotal - totalSpend).toFixed(1);
+      const directorShare = netProfit > 0
+        ? +(netProfit * (p.id === 'self' ? 1.0 : (1 - p.share) + 0.15)).toFixed(1)
+        : +(p.id === 'self' ? netProfit : 0).toFixed(1);
+
+      let verdict = 'AVERAGE RUN';
+      let runDays = '35 Days Theatrical Run';
+      if (grandTotal >= totalSpend * 2.4) { verdict = 'ALL-TIME INDUSTRY HIT'; runDays = '175+ Days Silver Jubilee Run'; }
+      else if (grandTotal >= totalSpend * 1.75) { verdict = 'PAN-INDIA BLOCKBUSTER'; runDays = '100+ Days Century Run'; }
+      else if (grandTotal >= totalSpend * 1.25) { verdict = 'SUPER HIT'; runDays = '50+ Days Half-Century Run'; }
+      else if (grandTotal < totalSpend) { verdict = 'BOX OFFICE FLOP'; runDays = '14 Days Short Run'; }
+
+      const reviews = [
+        { source: 'Tollywood Trade Portal', text: `"${m.title}" opens to thunderous euphoria! ${criticRating >= 4 ? 'Interval elevation and climax payoff are pure goosebumps.' : 'Strong star presence carries the film across mass centers.'}` },
+        { source: 'Pan-India Film Critics Guild', text: `Rating ${criticRating}/5 — Story depth (${m.craft.story}/100) and ${cast.count}-star ensemble deliver ${verdict.toLowerCase()} entertainment.` },
+        { source: 'FDFS Fan Reactions (Sandhya 70mm)', text: `Rating ${fanRating}/5 — "Blockbuster vibe! ${m.cast.comedians.length ? 'Comedy tracks landed huge laughs!' : 'Non-stop adrenaline from frame one!'}"` }
+      ];
+
+      m.releaseData = {
+        totalSpend, finalQuality, finalHype, criticRating, fanRating,
+        apts, hindi, south, overseas, theatricalTotal,
+        ottDeal, satelliteAudio, grandTotal, netProfit, directorShare,
+        verdict, runDays, reviews, credited: false
+      };
+    }
+
+    function simulateNextDay() {
+      state.treasury = +(state.treasury + 10).toFixed(2);
+      state.dayCount += 1;
+      state.bonusModal = {
+        title: `Day ${state.dayCount} Studio Grant Credited!`,
+        msg: 'You simulated advancing to the next day and received +₹10.00 Crore in your Studio Treasury!'
+      };
+      saveState(state);
+      render();
+    }
+
+    function render() {
+      const m = state.movie;
+      const p = PRODUCERS.find(x => x.id === m.producerId);
+      const scriptScore = calcScriptScore(m);
+      const cast = calcCastStats(m);
+      const allocTotal = m.alloc.sets + m.alloc.vfx + m.alloc.music + m.alloc.promo;
+      const plannedBudget = +(cast.fee + allocTotal).toFixed(1);
+
+      let html = `
+        <header>
+          <div class="brand">
+            <h1>REBELWOOD PAN INDIAN CINEMAS</h1>
+            <p>Craft Pan-India Epics • Negotiate with Top Banners • Rule the Box Office</p>
+          </div>
+          <div class="hud">
+            <div class="stat-pill"><span>Studio Treasury</span><strong>₹${state.treasury.toFixed(2)} Cr</strong></div>
+            <div class="stat-pill"><span>Confidence</span><strong>${state.confidence}%</strong></div>
+            <div class="stat-pill"><span>Career Day</span><strong>Day ${state.dayCount}</strong></div>
+            <div class="stat-pill"><span>Blockbusters</span><strong>${state.history.length}</strong></div>
+            <button class="btn btn-secondary" onclick="simulateNextDay()">Next Day (+₹10 Cr)</button>
+          </div>
+        </header>
+
+        <div class="stepper">
+          ${STAGES.map((st, idx) => `
+            <div class="step-item ${idx === m.stage ? 'active' : idx < m.stage ? 'done' : ''}">
+              <span class="step-num">${idx < m.stage ? '✓' : 'STAGE'}</span>
+              ${st}
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (m.stage === 0) {
+        html += `
+          <div class="card">
+            <h2>Stage 1: Script Lab & Movie Title</h2>
+            <p class="sub">Name your Pan-India movie and assign independent 0–100 points to each Screenplay Craft pillar.</p>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Movie Title (Your Choice)</label>
+                <input type="text" value="${m.title.replace(/"/g, '&quot;')}" oninput="state.movie.title=this.value; saveState(state);" placeholder="Enter Pan-India Movie Title..." />
+
+                <label class="field-label">Genre</label>
+                <select onchange="state.movie.genre=this.value; saveState(state);">
+                  ${['Mythological Action Drama', 'Period Mass Action', 'Sci-Fi Pan-India Spectacle', 'Family Emotion & Action', 'Political Thriller', 'Pan-India Comedy Entertainer']
+                    .map(g => `<option ${m.genre === g ? 'selected' : ''}>${g}</option>`).join('')}
+                </select>
+
+                <label class="field-label">Release Scale</label>
+                <select onchange="state.movie.scale=this.value; saveState(state);">
+                  ${['Pan-India (Telugu, Hindi, Tamil, Kannada, Malayalam)', 'Pan-World + IMAX 3D Release', 'Telugu + Hindi Bilingual Grand Release']
+                    .map(sc => `<option ${m.scale === sc ? 'selected' : ''}>${sc}</option>`).join('')}
+                </select>
+
+                <div class="metric">
+                  <small>Complete Screenplay Craft Potential Score</small>
+                  <strong>${scriptScore} / 100 Points</strong>
+                </div>
+              </div>
+
+              <div>
+                ${[
+                  { key: 'story', label: 'Story & Screenplay Depth (Core Backbone)' },
+                  { key: 'mass', label: 'Mass Elevation & Heroism' },
+                  { key: 'emotion', label: 'Emotion & Family Connect' },
+                  { key: 'vfx', label: 'Action & VFX Grandeur' }
+                ].map(item => `
+                  <div class="slider-box">
+                    <div class="slider-head">
+                      <span>${item.label}</span>
+                      <span>${m.craft[item.key]} / 100</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="${m.craft[item.key]}"
+                      oninput="state.movie.craft.${item.key}=Number(this.value); saveState(state); render();" />
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="footer-bar">
+              <span style="font-size:0.82rem; color:var(--muted);">Tip: Getting Producer Greenlight unlocks your Official Announcement Poster!</span>
+              <button class="btn" onclick="if(!state.movie.title.trim()){alert('Enter a movie title first!');return;} state.movie.stage=1; state.movie.producerApproved=false; state.movie.producerFeedback=''; saveState(state); render();">
+                Pitch Script to Producer →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 1) {
+        html += `
+          <div class="card">
+            <h2>Stage 2: Producer Discussion & Budget Decision</h2>
+            <p class="sub">Select a Tollywood production banner, decide the Total Movie Budget at the producer table, and get their OK / NOT OK verdict.</p>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              ${PRODUCERS.map(pr => `
+                <div class="select-card ${m.producerId === pr.id ? 'selected' : ''}"
+                  onclick="state.movie.producerId='${pr.id}'; state.movie.sanctionedBudget=Math.min(state.movie.sanctionedBudget, ${pr.maxCap}); state.movie.producerApproved=false; state.movie.producerFeedback=''; saveState(state); render();">
+                  <strong>${pr.name}</strong>
+                  <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">${pr.style}</div>
+                  <span class="badge">Cap: ₹${pr.maxCap} Cr</span>
+                  <span class="badge">Min Script: ${pr.minScript}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid-2">
+              <div class="slider-box">
+                <div class="slider-head">
+                  <span>Decide Total Movie Budget (At Producer Table)</span>
+                  <span>₹${m.sanctionedBudget} Crore</span>
+                </div>
+                <input type="range" min="30" max="${p.maxCap}" step="5" value="${m.sanctionedBudget}"
+                  oninput="state.movie.sanctionedBudget=Number(this.value); state.movie.producerApproved=false; saveState(state); render();" />
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">
+                  Script Score: <strong>${scriptScore}/100</strong> • Story Depth: <strong>${m.craft.story}/100</strong> • Banner Max Cap: <strong>₹${p.maxCap} Cr</strong>
+                </div>
+                <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+                  <button class="btn" onclick="evaluateProducer(); saveState(state); render();">Ask Producer: OK or NOT OK?</button>
+                  ${m.producerApproved ? `<button class="btn btn-secondary" onclick="openPosterModal('story'); saveState(state); render();">View Announcement Poster</button>` : ''}
+                </div>
+                ${m.producerFeedback ? `
+                  <div class="verdict-box ${m.producerApproved ? 'verdict-ok' : 'verdict-no'}">
+                    <strong>${m.producerFeedback}</strong>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div>
+                <label class="field-label">Production Department Allocation (Inside ₹${m.sanctionedBudget} Cr Sanctioned Budget)</label>
+                ${[
+                  { k: 'sets', label: 'Grand Sets & Cinematography' },
+                  { k: 'vfx', label: 'VFX & CGI Post-Production' },
+                  { k: 'music', label: 'Music Director & Background Score' },
+                  { k: 'promo', label: 'Initial Marketing Reserve' }
+                ].map(d => `
+                  <div class="slider-box">
+                    <div class="slider-head"><span>${d.label}</span><span>₹${m.alloc[d.k]} Cr</span></div>
+                    <input type="range" min="5" max="150" step="5" value="${m.alloc[d.k]}"
+                      oninput="state.movie.alloc.${d.k}=Number(this.value); saveState(state); render();" />
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="footer-bar">
+              <button class="btn btn-secondary" onclick="state.movie.stage=0; saveState(state); render();">← Revise Script</button>
+              <button class="btn" ${!m.producerApproved ? 'disabled' : ''} onclick="state.movie.stage=2; saveState(state); render();">
+                Proceed to Star Casting →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 2) {
+        const categories = [
+          { key: 'heroes', label: `Heroes (${m.cast.heroes.length})` },
+          { key: 'heroines', label: `Heroines (${m.cast.heroines.length})` },
+          { key: 'mainRoles', label: `Main / Villain Roles (${m.cast.mainRoles.length})` },
+          { key: 'comedians', label: `Comedians (${m.cast.comedians.length})` }
+        ];
+        const currentList = CAST_DB[state.castTab];
+        const overBudget = plannedBudget > m.sanctionedBudget;
+
+        html += `
+          <div class="card">
+            <h2>Stage 3: Tollywood Star Casting (No Selection Limits)</h2>
+            <p class="sub">Cast as many Heroes, Heroines, Main Role Actors, and Comedians as you want within your sanctioned budget.</p>
+
+            <div class="metric-grid">
+              <div class="metric"><small>Sanctioned Budget</small><strong>₹${m.sanctionedBudget} Cr</strong></div>
+              <div class="metric"><small>Total Cast Fees (${cast.count} Stars)</small><strong>₹${cast.fee} Cr</strong></div>
+              <div class="metric"><small>Production + Cast Total</small><strong style="color:${overBudget ? 'var(--crimson)' : 'var(--emerald)'};">₹${plannedBudget} Cr</strong></div>
+              <div class="metric"><small>Pan-India Star Pull</small><strong>+${cast.pull} Hype</strong></div>
+            </div>
+
+            <div class="tabs">
+              ${categories.map(c => `
+                <button class="tab-btn ${state.castTab === c.key ? 'active' : ''}"
+                  onclick="state.castTab='${c.key}'; render();">${c.label}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid-3">
+              ${currentList.map(actor => {
+                const isSel = m.cast[state.castTab].includes(actor.id);
+                return `
+                  <div class="select-card ${isSel ? 'selected' : ''}"
+                    onclick="
+                      const arr = state.movie.cast['${state.castTab}'];
+                      const i = arr.indexOf('${actor.id}');
+                      if(i >= 0) arr.splice(i, 1); else arr.push('${actor.id}');
+                      saveState(state); render();
+                    ">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong>${actor.name}</strong>
+                      <span style="color:var(--gold); font-weight:700;">★ ${actor.rating}</span>
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${actor.tier}</div>
+                    <span class="badge">Fee: ₹${actor.fee} Cr</span>
+                    <span class="badge">Pull: +${actor.pull}</span>
+                    <span class="badge">${isSel ? '✓ CASTED' : '+ Click to Cast'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${overBudget ? `<div class="verdict-box verdict-no">Planned budget (₹${plannedBudget} Cr) exceeds your producer's sanctioned budget (₹${m.sanctionedBudget} Cr). Remove some fees or increase the sanctioned budget in Stage 2.</div>` : ''}
+
+            <div class="footer-bar">
+              <button class="btn btn-secondary" onclick="state.movie.stage=1; saveState(state); render();">← Producer & Budget</button>
+              <button class="btn" ${overBudget || cast.count === 0 ? 'disabled' : ''} onclick="state.movie.stage=3; saveState(state); render();">
+                Start Shooting Schedules →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 3) {
+        const doneAll = m.shootStep >= SHOOT_EVENTS.length;
+        const ev = !doneAll ? SHOOT_EVENTS[m.shootStep] : null;
+        html += `
+          <div class="card">
+            <h2>Stage 4: Movie Shooting & On-Set Director Decisions</h2>
+            <p class="sub">Complete all 4 shooting schedules for "${m.title}" to unlock your First Look Shooting Wrap Poster!</p>
+
+            <div class="metric-grid">
+              <div class="metric"><small>Schedules Completed</small><strong>${m.shootStep} / ${SHOOT_EVENTS.length}</strong></div>
+              <div class="metric"><small>Shoot Quality Bonus</small><strong>+${m.qualityBonus} Pts</strong></div>
+              <div class="metric"><small>On-Set Buzz Bonus</small><strong>+${m.hypeBonus} Hype</strong></div>
+              <div class="metric"><small>Extra Shoot Spend</small><strong>₹${m.extraCost} Cr</strong></div>
+            </div>
+
+            ${!doneAll ? `
+              <div class="slider-box" style="border-color:var(--gold);">
+                <h3 style="color:var(--gold); font-size:1rem; margin-bottom:4px;">${ev.title}</h3>
+                <p style="font-size:0.86rem; color:#e7e5e4; margin-bottom:12px;">${ev.desc}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  ${ev.choices.map((ch, idx) => `
+                    <button class="btn ${idx === 0 ? '' : 'btn-secondary'}"
+                      onclick="completeShootChoice(${ch.cost}, ${ch.quality}, ${ch.hype}, '${ev.title}: ${ch.label}')">${ch.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="verdict-box verdict-ok">
+                <strong>IT'S A WRAP!</strong> Principal photography of "${m.title}" is complete and your First Look Poster is live!
+                <div style="margin-top:8px;">
+                  <button class="btn btn-secondary" onclick="openPosterModal('wrap'); saveState(state); render();">View Shooting Wrap Poster</button>
+                </div>
+              </div>
+            `}
+
+            ${m.shootLog.map(l => `<div class="review-card">${l}</div>`).join('')}
+
+            <div class="footer-bar">
+              <button class="btn btn-secondary" onclick="state.movie.stage=2; saveState(state); render();">← Back to Cast</button>
+              <button class="btn" ${!doneAll ? 'disabled' : ''} onclick="state.movie.stage=4; saveState(state); render();">
+                Launch Marketing & Promotions →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 4) {
+        const promoCost = m.promosDone.reduce((s, id) => s + PROMO_CAMPAIGNS.find(x => x.id === id).cost, 0);
+        const promoHype = m.promosDone.reduce((s, id) => s + PROMO_CAMPAIGNS.find(x => x.id === id).hype, 0);
+        html += `
+          <div class="card">
+            <h2>Stage 5: Pan-India Marketing & Promotions</h2>
+            <p class="sub">Build nationwide hype before worldwide theatrical release.</p>
+
+            <div class="metric-grid">
+              <div class="metric"><small>Campaigns Launched</small><strong>${m.promosDone.length} / ${PROMO_CAMPAIGNS.length}</strong></div>
+              <div class="metric"><small>Promo Spend</small><strong>₹${promoCost} Cr</strong></div>
+              <div class="metric"><small>Promo Hype Gain</small><strong>+${promoHype} Hype</strong></div>
+            </div>
+
+            <div class="grid-3">
+              ${PROMO_CAMPAIGNS.map(camp => {
+                const active = m.promosDone.includes(camp.id);
+                return `
+                  <div class="select-card ${active ? 'selected' : ''}"
+                    onclick="
+                      const arr = state.movie.promosDone;
+                      const idx = arr.indexOf('${camp.id}');
+                      if(idx >= 0) { arr.splice(idx, 1); state.movie.extraCost -= ${camp.cost}; }
+                      else { arr.push('${camp.id}'); state.movie.extraCost += ${camp.cost}; }
+                      saveState(state); render();
+                    ">
+                    <strong>${camp.name}</strong>
+                    <div style="margin-top:6px;">
+                      <span class="badge">Cost: ₹${camp.cost} Cr</span>
+                      <span class="badge">+${camp.hype} Hype</span>
+                      <span class="badge">${active ? '✓ Scheduled' : '+ Add Campaign'}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="footer-bar">
+              <button class="btn btn-secondary" onclick="state.movie.stage=3; saveState(state); render();">← Back to Shoot</button>
+              <button class="btn btn-emerald" onclick="computeReleaseResults(); state.movie.stage=5; saveState(state); render();">
+                Release Movie Worldwide →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 5) {
+        const r = m.releaseData;
+        html += `
+          <div class="card">
+            <h2>Stage 6: Worldwide Release & Critics / Audience Reviews</h2>
+            <p class="sub">"${m.title}" has hit theaters worldwide! Check FDFS fan response and critic ratings.</p>
+
+            <div class="metric-grid">
+              <div class="metric"><small>Box Office Verdict</small><strong>${r.verdict}</strong></div>
+              <div class="metric"><small>Critics Rating</small><strong>★ ${r.criticRating} / 5.0</strong></div>
+              <div class="metric"><small>FDFS Audience Rating</small><strong>★ ${r.fanRating} / 5.0</strong></div>
+              <div class="metric"><small>Theatrical Run</small><strong>${r.runDays}</strong></div>
+            </div>
+
+            ${r.reviews.map(rv => `
+              <div class="review-card">
+                <strong>${rv.source}</strong>
+                <div style="color:#e7e5e4; margin-top:3px;">${rv.text}</div>
+              </div>
+            `).join('')}
+
+            <div class="footer-bar">
+              <span></span>
+              <button class="btn" onclick="
+                if(!state.movie.releaseData.credited) {
+                  state.treasury = +(state.treasury + state.movie.releaseData.directorShare).toFixed(2);
+                  state.movie.releaseData.credited = true;
+                }
+                state.movie.stage=6; saveState(state); render();
+              ">View Box Office & OTT Collections →</button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 6) {
+        const r = m.releaseData;
+        html += `
+          <div class="card">
+            <h2>Stage 7: Box Office, OTT & Digital Collections</h2>
+            <p class="sub">Complete financial report for "${m.title}" in Indian Currency (₹ Crores).</p>
+
+            <div class="metric-grid">
+              <div class="metric"><small>AP & Telangana Gross</small><strong>₹${r.apts} Cr</strong></div>
+              <div class="metric"><small>Hindi Belt Gross</small><strong>₹${r.hindi} Cr</strong></div>
+              <div class="metric"><small>Tamil, KA & KL Gross</small><strong>₹${r.south} Cr</strong></div>
+              <div class="metric"><small>Overseas Gross</small><strong>₹${r.overseas} Cr</strong></div>
+              <div class="metric"><small>Total Theatrical Gross</small><strong>₹${r.theatricalTotal} Cr</strong></div>
+              <div class="metric"><small>OTT & Digital Rights</small><strong>₹${r.ottDeal} Cr</strong></div>
+              <div class="metric"><small>Satellite & Audio Rights</small><strong>₹${r.satelliteAudio} Cr</strong></div>
+              <div class="metric"><small>GRAND TOTAL REVENUE</small><strong style="color:var(--emerald);">₹${r.grandTotal} Cr</strong></div>
+            </div>
+
+            <div class="verdict-box ${r.netProfit >= 0 ? 'verdict-ok' : 'verdict-no'}">
+              Total Production & Promo Spend: <strong>₹${r.totalSpend} Cr</strong> •
+              Net Movie Profit/Loss: <strong>${r.netProfit >= 0 ? '+' : ''}₹${r.netProfit} Cr</strong> •
+              Credited to Your Studio Treasury: <strong>${r.directorShare >= 0 ? '+' : ''}₹${r.directorShare} Cr</strong>
+            </div>
+
+            <div class="footer-bar">
+              <span></span>
+              <button class="btn" onclick="state.movie.stage=7; saveState(state); render();">Attend Post-Release Interview →</button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 7) {
+        const statements = [
+          { label: 'Announce Part-2 Sequel in the Same Universe (+₹8 Cr Sequel Advance)', bonus: 8 },
+          { label: 'Thank Fans & Release Making Documentary on OTT (+₹5 Cr OTT Bonus)', bonus: 5 },
+          { label: 'Dedicate Success to Technicians & Writers (+₹4 Cr Goodwill Bonus)', bonus: 4 }
+        ];
+        html += `
+          <div class="card">
+            <h2>Stage 8: Post-Release Pan-India Media Interview</h2>
+            <p class="sub">National media has gathered in Hyderabad to interview you after "${m.title}"'s release.</p>
+
+            ${!m.interviewDone ? `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${statements.map(st => `
+                  <button class="btn btn-secondary" style="text-align:left;"
+                    onclick="
+                      state.treasury = +(state.treasury + ${st.bonus}).toFixed(2);
+                      state.movie.interviewDone = true;
+                      state.movie.interviewChoice = '${st.label}';
+                      saveState(state); render();
+                    ">${st.label}</button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="verdict-box verdict-ok">
+                <strong>Trending Nationwide!</strong> You stated: "${m.interviewChoice}" — Bonus credited to Studio Treasury!
+              </div>
+            `}
+
+            <div class="footer-bar">
+              <span></span>
+              <button class="btn" ${!m.interviewDone ? 'disabled' : ''} onclick="state.movie.stage=8; saveState(state); render();">
+                Host Grand Success Meet →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 8) {
+        const meets = [
+          { label: 'Gachibowli Stadium Mega Success Meet with Full Cast (+₹6 Cr)', bonus: 6 },
+          { label: 'AP/TS & Mumbai Fan Thank-You Yatra Tour (+₹5 Cr)', bonus: 5 }
+        ];
+        html += `
+          <div class="card">
+            <h2>Stage 9: Grand Success Meet Celebration</h2>
+            <p class="sub">Celebrate "${m.title}" (${m.releaseData.verdict}) with your cast, producer, and fans.</p>
+
+            ${!m.successMeetDone ? `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${meets.map(mt => `
+                  <button class="btn btn-secondary" style="text-align:left;"
+                    onclick="
+                      state.treasury = +(state.treasury + ${mt.bonus}).toFixed(2);
+                      state.movie.successMeetDone = true;
+                      state.movie.successChoice = '${mt.label}';
+                      saveState(state); render();
+                    ">${mt.label}</button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="verdict-box verdict-ok">
+                <strong>Housefull Celebration!</strong> ${m.successChoice} completed with roaring fan applause!
+              </div>
+            `}
+
+            <div class="footer-bar">
+              <span></span>
+              <button class="btn" ${!m.successMeetDone ? 'disabled' : ''} onclick="
+                const r = state.movie.releaseData;
+                const won = [];
+                if(r.criticRating >= 4.2) won.push('National Film Award — Best Popular Film');
+                if(r.grandTotal >= 250) won.push('SIIMA Best Pan-India Director');
+                if(state.movie.craft.music >= 20 || state.movie.alloc.music >= 20) won.push('Filmfare South — Best Music & Direction');
+                if(won.length === 0) won.push('CineMAA Special Jury Appreciation Award');
+                state.movie.awardsData = won;
+                state.history.unshift({
+                  title: state.movie.title,
+                  verdict: r.verdict,
+                  gross: r.grandTotal,
+                  rating: r.criticRating,
+                  awards: won
+                });
+                state.movie.stage=9; saveState(state); render();
+              ">Proceed to Film Awards Night →</button>
+            </div>
+          </div>
+        `;
+      } else if (m.stage === 9) {
+        const r = m.releaseData;
+        html += `
+          <div class="card">
+            <h2>Stage 10: Annual Film Awards & Career Hall of Fame</h2>
+            <p class="sub">Honours won by "${m.title}" (${r.verdict} — ₹${r.grandTotal} Cr Gross).</p>
+
+            ${(m.awardsData || []).map(aw => `
+              <div class="review-card">🏆 <strong>${aw}</strong></div>
+            `).join('')}
+
+            <h3 style="color:var(--gold); font-size:1rem; margin:16px 0 8px;">Your Filmography (${state.history.length} Released Movies)</h3>
+            ${state.history.map((h, i) => `
+              <div class="review-card">
+                <strong>#${state.history.length - i} ${h.title}</strong> — ${h.verdict} | Gross: <strong>₹${h.gross} Cr</strong> | Critics: ★ ${h.rating}/5
+              </div>
+            `).join('')}
+
+            <div class="footer-bar">
+              <span></span>
+              <button class="btn btn-emerald" onclick="state.movie = newMovie(); saveState(state); render();">
+                + Direct Next Pan-India Movie
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.posterModal) {
+        const pm = state.posterModal;
+        html += `
+          <div class="modal-backdrop">
+            <div class="modal">
+              <h3>🎉 ${pm.heading}</h3>
+              <div class="confidence-pill">+${pm.confidenceGain}% Director Confidence (Now ${state.confidence}%)</div>
+              <div class="cinema-poster ${pm.type === 'wrap' ? 'wrap-theme' : ''}">
+                <div class="poster-top-tag">${pm.topTag}</div>
+                <div class="poster-banner">${pm.banner}</div>
+                <div class="poster-emblem">${pm.emblem}</div>
+                <div class="poster-title">${pm.title}</div>
+                <div class="poster-tagline">${pm.tagline}</div>
+                <div class="poster-cast">${pm.castLine}</div>
+                <div class="poster-credits">${pm.credits}</div>
+                <div class="poster-langs">${pm.langs}</div>
+              </div>
+              <p style="font-size:0.84rem; margin-bottom:14px;">${pm.note}</p>
+              <button class="btn" onclick="state.posterModal=null; saveState(state); render();">Claim Confidence & Continue</button>
+            </div>
+          </div>
+        `;
+      } else if (state.bonusModal) {
+        html += `
+          <div class="modal-backdrop">
+            <div class="modal">
+              <h3>🎉 ${state.bonusModal.title}</h3>
+              <p>${state.bonusModal.msg}</p>
+              <button class="btn" onclick="state.bonusModal=null; saveState(state); render();">Enter Director's Chair</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('app').innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
